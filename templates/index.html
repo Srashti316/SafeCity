@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeCity - Urban Crime Analytics Dashboard</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Leaflet Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    
+    <!-- Leaflet Clustering -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    
+    <!-- Leaflet Clustering JS -->
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    
+    <!-- Heatmap Plugin -->
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+</head>
+
+<body>
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <h2 class="logo">🛡️ SafeCity</h2>
+        <ul>
+            <li data-page="dashboard">📊 Dashboard</li>
+        </ul>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+        
+        <!-- ===== TOPBAR ===== -->
+        <div class="topbar">
+            <div class="topbar-title">
+                <h1>🛡️ Urban Crime Analytics</h1>
+                <p>Real-time crime data analysis and safety insights</p>
+            </div>
+            <div class="actions">
+                <select id="citySelect" class="city-selector">
+                    <option value="Chicago">📍 Chicago</option>
+                    <option value="NewYork">📍 New York</option>
+                    <option value="LosAngeles">📍 Los Angeles</option>
+                    <option value="SanFrancisco">📍 San Francisco</option>
+                </select>
+                <button id="openMapBtn" class="btn-primary">📍 Open Map</button>
+                <button id="toggleHeatmap" class="btn-secondary" title="Toggle Heatmap">🔥 Heatmap</button>
+                <button id="toggleMarkers" class="btn-secondary" title="Toggle Markers">📍 Markers</button>
+            </div>
+        </div>
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <div id="main-content">
+            <section id="dashboard-page">
+                
+                <!-- ===== STATS CARDS ===== -->
+                <div class="cards">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3>📈 Total Crimes</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <p id="total-crimes" class="card-value">0</p>
+                        <small class="card-subtitle">Reported incidents</small>
+                    </div>
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <h3>⚠️ Risk Level</h3>
+                            <span class="card-icon">🎯</span>
+                        </div>
+                        <p id="crime-severity" class="card-value">Loading...</p>
+                        <small class="card-subtitle">Current threat level</small>
+                    </div>
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <h3>🔴 Critical Zones</h3>
+                            <span class="card-icon">⚡</span>
+                        </div>
+                        <p id="unsafe-areas" class="card-value">0</p>
+                        <small class="card-subtitle">High-risk areas</small>
+                    </div>
+                    <div class="card card-info">
+                        <div class="card-header">
+                            <h3>🎯 Top Crime</h3>
+                            <span class="card-icon">📍</span>
+                        </div>
+                        <p id="common-crime-card" class="card-value" style="font-size: 16px;">Loading...</p>
+                        <small class="card-subtitle">Most frequent crime</small>
+                    </div>
+                </div>
+
+                <!-- ===== CHARTS ===== -->
+                <div class="charts">
+                    <div class="chart-box">
+                        <h2>📊 Crime Trend Analysis</h2>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h2>🏆 Crime Categories</h2>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- ===== MAP + AREA PANEL ===== -->
+                <div class="map-section">
+                    <!-- MAP -->
+                    <div id="map"></div>
+
+                    <!-- AREA INTELLIGENCE PANEL -->
+                    <div class="area-panel">
+                        <h2>📍 Area Intelligence</h2>
+                        
+                        <div class="info">
+                            <span>Selected Area</span>
+                            <h3 id="area-name">Downtown</h3>
+                        </div>
+                        
+                        <div class="info">
+                            <span>Total Crimes in Area</span>
+                            <h3 id="crime-count">0</h3>
+                        </div>
+                        
+                        <div class="info">
+                            <span>Risk Level</span>
+                            <h3 id="risk-level">ACTIVE</h3>
+                        </div>
+                        
+                        <div class="info">
+                            <span>Latest Incident Date</span>
+                            <h3 id="danger-time">---</h3>
+                        </div>
+                        
+                        <div class="info">
+                            <span>Crime Type</span>
+                            <h3 id="common-crime">---</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>
